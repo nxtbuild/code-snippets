@@ -1,65 +1,104 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
-import '@/global.css';
-
-import { Platform } from 'react-native';
-
 export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    background: '#0a0a0f',
+    surface: '#111118',
+    surfaceElevated: '#1a1a24',
+    surfaceHighlight: '#22222f',
+    border: '#2a2a3a',
+    borderLight: '#1e1e2a',
+    accent: '#039BE5',
+    accentLight: '#039BE5',
+    accentDim: '#00C7FD22',
+    accentGlow: '#00C7FD44',
+    green: '#10b981',
+    greenDim: '#10b98120',
+    red: '#ef4444',
+    redDim: '#ef444420',
+    yellow: '#f59e0b',
+    yellowDim: '#f59e0b20',
+    blue: '#3b82f6',
+    blueDim: '#3b82f620',
+    cyan: '#06b6d4',
+    text: '#f8f8fc',
+    textSecondary: '#9090aa',
+    textTertiary: '#5a5a70',
+    textMuted: '#3a3a50',
+     lightBlue:'#0c0e0f'
   },
-} as const;
+  light: {
+    background: '#f8f8fc',
+    surface: '#ffffff',
+    surfaceElevated: '#f0f0f8',
+    surfaceHighlight: '#e8e8f4',
+    border: '#d0d0e0',
+    borderLight: '#e0e0f0',
+    accent: '#01579B',
+    accentLight: '#01579B',
+    accentDim: '#3d3aed15',
+    accentGlow: '#7c3aed30',
+    green: '#059669',
+    greenDim: '#05966920',
+    red: '#dc2626',
+    redDim: '#dc262620',
+    yellow: '#d97706',
+    yellowDim: '#d9770620',
+    blue: '#2563eb',
+    blueDim: '#2563eb20',
+    cyan: '#0891b2',
+    text: '#0a0a0f',
+    textSecondary: '#5a5a6a',
+    textTertiary: '#8a8a9a',
+    textMuted: '#c0c0d0',
+    lightBlue:'#f5fcff'
+  },
+};
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
-
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
+export const LanguageColors: Record<string, string> = {
+  JavaScript: '#c2ab00',
+  TypeScript: '#3178c6',
+  Python: '#3776ab',
+  Java: '#ed8b00',
+  'C++': '#00599c',
+  'C#': '#239120',
+  Go: '#00add8',
+  Rust: '#ce422b',
+  Swift: '#f05138',
+  Kotlin: '#7f52ff',
+  Ruby: '#cc342d',
+  PHP: '#777bb4',
+  HTML: '#e34f26',
+  CSS: '#1572b6',
+  SQL: '#336791',
+  Shell: '#4eaa25',
+  JSON: '#8bc34a',
+  YAML: '#cb171e',
+  Markdown: '#083fa1',
+  Other: '#6b7280',
+};
 
 export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
+  xs: 4,
+  sm: 8,
+  md: 16,
+  lg: 24,
+  xl: 32,
+  xxl: 48,
+};
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const BorderRadius = {
+  sm: 6,
+  md: 10,
+  lg: 16,
+  xl: 24,
+  full: 9999,
+};
+
+export const FontSize = {
+  xs: 11,
+  sm: 13,
+  md: 15,
+  lg: 17,
+  xl: 20,
+  xxl: 24,
+  xxxl: 30,
+};

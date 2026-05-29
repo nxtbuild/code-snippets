@@ -1,16 +1,59 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import React from 'react';
-import { useColorScheme } from 'react-native';
+import { useEffect } from 'react';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { ThemeProvider, useTheme } from '../hooks/useTheme';
+import { initializeFileSystem } from '../services/fileSystem';
+import { getDatabase } from '../services/database';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+function AppContent() {
+  const { colors, theme } = useTheme();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
+    
+    // Initialize DB and FS on startup
+    Promise.all([
+      getDatabase(),
+      initializeFileSystem(),
+    ]).catch(console.error);
+  }, []);
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
+    <>
+      <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: colors.surface },
+          headerTintColor: colors.text,
+          headerShadowVisible: false,
+          headerTitleStyle: { fontWeight: '700', fontSize: 17 },
+          contentStyle: { backgroundColor: colors.background },
+          
+          animation: 'slide_from_right',
+        }}
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="snippet/create"
+          options={{ title: 'New Snippet', presentation: 'modal' }}
+        />
+        <Stack.Screen
+          name="snippet/[id]"
+          options={{ title: 'Snippet Details' }}
+        />
+        <Stack.Screen
+          name="snippet/edit/[id]"
+          options={{ title: 'Edit Snippet', presentation: 'modal' }}
+        />
+      </Stack>
+    </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <ThemeProvider>
+      <AppContent />
     </ThemeProvider>
   );
 }
